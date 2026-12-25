@@ -12,7 +12,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
         with:
           gradle-version: '8.7'
-      - run: gradle assembleDebug
+      - run: |
+          find . -name '*.zip' -exec unzip -oq {} -d . \;
+          dir=$(dirname "$(find . -name settings.gradle | head -n 1)")
+          if [ "$dir" != "." ]; then cp -r "$dir"/. .; fi
+          gradle assembleDebug
       - uses: actions/upload-artifact@v6
         with:
           name: AppLock
